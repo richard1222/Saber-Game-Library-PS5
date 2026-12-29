@@ -1,0 +1,9 @@
+# Saber Game Library
+
+Anime-style PS5 game library dashboard with search, filters and cheat badges.
+
+Status: PPSA99362, web UI port 8733. Installed and registered 2026-12-29; launch test is Richard's.
+
+Author: Richard (Saber). Contributor: Saber (Muse).
+No game files included. Source is in src/. README.md is the main doc.
+Discord: https://discord.gg/kxjXMva2NG

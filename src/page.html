@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saber Game Library</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{min-height:100vh;color:#fdf4ff;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+background:linear-gradient(160deg,#12071f 0%,#1d0b33 34%,#0b1e3a 68%,#071426 100%);background-attachment:fixed;overflow-x:hidden}
+.glow{position:fixed;inset:0;pointer-events:none;background:
+radial-gradient(600px 300px at 12% -5%,rgba(255,105,180,.35),transparent 60%),
+radial-gradient(700px 340px at 92% 0%,rgba(0,229,255,.28),transparent 60%),
+radial-gradient(500px 500px at 50% 115%,rgba(150,80,255,.25),transparent 60%)}
+.petal{position:fixed;top:-4vh;width:14px;height:11px;pointer-events:none;z-index:1;opacity:.85;
+background:radial-gradient(circle at 30% 30%,#ffd7ec,#ff8fc7 70%);border-radius:80% 4px 80% 4px;
+animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,-4vh,0) rotate(0deg)}50%{transform:translate3d(4vw,52vh,0) rotate(220deg)}
+100%{transform:translate3d(-2vw,108vh,0) rotate(430deg)}}
+.wrap{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:26px 18px 60px}
+.jp{letter-spacing:.55em;color:#8be9ff;font-size:12px;text-transform:uppercase;text-shadow:0 0 12px rgba(0,229,255,.8)}
+h1{margin:6px 0 2px;font-size:clamp(30px,5vw,52px);line-height:1.05;font-weight:900;
+background:linear-gradient(90deg,#fff,#ffb7dd 38%,#ff5fa2 58%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 0 18px rgba(255,95,162,.35))}
+.sub{color:#d8c9f5;margin:4px 0 20px}.sub b{color:#ffd7ec}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,183,221,.35);border-radius:16px;padding:14px 16px;
+backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.15)}
+.stat .n{font-size:28px;font-weight:900;color:#fff;text-shadow:0 0 14px rgba(255,105,180,.65)}
+.stat .l{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#a5f3fc;margin-top:2px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 6px;position:sticky;top:0;z-index:5;
+padding:12px;border-radius:16px;background:rgba(18,7,31,.72);border:1px solid rgba(103,232,249,.3);backdrop-filter:blur(12px)}
+input[type=search]{flex:1 1 220px;padding:11px 14px;border-radius:999px;border:1px solid rgba(255,183,221,.5);
+background:rgba(255,255,255,.08);color:#fff;font-size:15px;outline:none}
+input[type=search]:focus{border-color:#ff8fc7;box-shadow:0 0 0 3px rgba(255,95,162,.25)}
+button,select{padding:10px 15px;border-radius:999px;border:1px solid rgba(103,232,249,.45);cursor:pointer;
+background:rgba(255,255,255,.07);color:#e0f7ff;font-size:14px}
+button.on{background:linear-gradient(90deg,#ff5fa2,#b388ff);color:#fff;border-color:transparent;font-weight:700;
+box-shadow:0 0 16px rgba(255,95,162,.55)}
+select option{color:#111}
+#status{color:#cdbcf2;margin:12px 2px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:10px}
+.card{background:linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);
+border-radius:20px;overflow:hidden;backdrop-filter:blur(10px);box-shadow:0 12px 34px rgba(0,0,0,.4);
+transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,143,199,.75);box-shadow:0 16px 40px rgba(255,95,162,.28)}
+.thumb{aspect-ratio:1/1;background:linear-gradient(145deg,#2a1245,#0e2a4a);display:flex;align-items:center;justify-content:center;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .noicon{font-size:44px;color:rgba(255,215,236,.5)}
+.badge{position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em}
+.cheat{background:linear-gradient(90deg,#ff5fa2,#ffb347);color:#fff;box-shadow:0 0 14px rgba(255,95,162,.8)}
+.loc{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;
+background:rgba(7,20,38,.72);color:#8be9ff;border:1px solid rgba(103,232,249,.5)}
+.meta{padding:13px 15px 15px}
+.t{font-weight:800;font-size:16px;line-height:1.25;min-height:40px;color:#fff}
+.id{color:#8be9ff;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;margin-top:3px}
+.row{display:flex;justify-content:space-between;gap:8px;color:#d8c9f5;font-size:13px;margin-top:7px}
+.row b{color:#ffd7ec}
+.empty{grid-column:1/-1;text-align:center;padding:56px 20px;border:1px dashed rgba(255,183,221,.45);border-radius:20px;
+background:rgba(255,255,255,.05);color:#e9dcff;line-height:1.6}
+.empty .big{font-size:40px}
+#more{display:block;margin:26px auto 0;padding:13px 34px;font-weight:800}
+footer{text-align:center;color:#9d8bc7;font-size:12.5px;margin-top:34px;line-height:1.7}
+</style></head><body>
+<div class="glow"></div><div id="petals"></div>
+<div class="wrap">
+<div class="jp">セイバー ゲーム ライブラリ</div>
+<h1>Saber Game Library</h1>
+<p class="sub">Your whole PS5 collection, one dashboard. <b>桜</b> sakura mode: always on.</p>
+<div class="stats" id="stats"></div>
+<div class="bar">
+<input type="search" id="q" placeholder="Search title or ID…  (検索)">
+<button data-f="all" class="on">All</button>
+<button data-f="homebrew">Homebrew</button>
+<button data-f="retail">Retail-ish</button>
+<button data-f="cheats">Cheats</button>
+<select id="sort"><option value="name">Sort: Name</option><option value="size">Sort: Size</option>
+<option value="id">Sort: ID</option></select>
+<button id="rescan">Rescan</button>
+</div>
+<div id="status">Scanning your drives… first scan can take a bit.</div>
+<div class="grid" id="grid"></div>
+<button id="more" style="display:none">Show more</button>
+<footer>Saber Game Library Dashboard · PPSA99362 · port 8733<br>
+Sizes are folder sums (capped on huge folders, marked ~). Cheat badge = an exact title-ID cheat file was found readable in nexHEN cheats.</footer>
+</div>
+<script>
+for(var i=0;i<22;i++){var p=document.createElement('div');p.className='petal';
+p.style.left=(Math.random()*100)+'vw';p.style.animationDuration=(9+Math.random()*11)+'s';
+p.style.animationDelay=(-Math.random()*16)+'s';var s=8+Math.random()*10;
+p.style.width=s+'px';p.style.height=(s*.78)+'px';document.getElementById('petals').appendChild(p);}
+var games=[],filter='all',shown=60;
+function fmt(n){if(!n)return'—';var u=['B','KB','MB','GB','TB'],i=0;while(n>=1024&&i<4){n/=1024;i++}
+return n.toFixed(n>=100?0:n>=10?1:2)+' '+u[i];}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function isHB(g){return g.id.indexOf('PPSA')===0;}
+function view(){var q=document.getElementById('q').value.toLowerCase(),s=document.getElementById('sort').value;
+var v=games.filter(function(g){
+if(filter==='homebrew'&&!isHB(g))return false;
+if(filter==='retail'&&isHB(g))return false;
+if(filter==='cheats'&&!g.cheat)return false;
+return !q||g.title.toLowerCase().indexOf(q)>=0||g.id.toLowerCase().indexOf(q)>=0;});
+v.sort(function(a,b){if(s==='size')return b.size-a.size;
+if(s==='id')return a.id<b.id?-1:1;return a.title.toLowerCase()<b.title.toLowerCase()?-1:1;});
+return v;}
+function render(){var v=view(),g=document.getElementById('grid');
+document.getElementById('status').textContent=v.length+' of '+games.length+' games shown';
+if(!games.length){g.innerHTML='<div class="empty"><div class="big">🌸</div>'+
+'<b>No games found from inside this tile.</b><br>The PS5 sandbox may be blocking /mnt/ext0, /mnt/ext1 and /data/homebrew, '+
+'or no title folders were readable there. Nothing is broken on your drives — this is the honest empty state. '+
+'Try Rescan after a fresh jailbreak/autoload.</div>';}
+else if(!v.length){g.innerHTML='<div class="empty"><div class="big">🔍</div>No games match that search/filter.</div>';}
+else{g.innerHTML=v.slice(0,shown).map(function(x){
+var icon=x.icon?'<img loading="lazy" src="/icon/'+x.idx+'" alt="" onerror="this.outerHTML=\'<div class=noicon>🎮</div>\'">'
+:'<div class="noicon">🎮</div>';
+return '<div class="card"><div class="thumb">'+icon+'<span class="loc">'+esc(x.location)+'</span>'+
+(x.cheat?'<span class="badge cheat">CHEATS</span>':'')+'</div><div class="meta">'+
+'<div class="t">'+esc(x.title)+'</div><div class="id">'+esc(x.id)+'</div>'+
+'<div class="row"><span>Version</span><b>'+esc(x.version||'—')+'</b></div>'+
+'<div class="row"><span>Size</span><b>'+(x.capped?'~':'')+fmt(x.size)+'</b></div>'+
+'<div class="row"><span>Type</span><b>'+(isHB(x)?'Homebrew / PS5':'Retail-ish')+'</b></div>'+
+'</div></div>';}).join('');}
+document.getElementById('more').style.display=v.length>shown?'block':'none';}
+function stats(d){var total=0,by={},cheats=0;games.forEach(function(g){total+=g.size;by[g.location]=(by[g.location]||0)+1;if(g.cheat)cheats++;});
+var h='<div class="stat"><div class="n">'+games.length+'</div><div class="l">Total games</div></div>'+
+'<div class="stat"><div class="n">'+fmt(total)+'</div><div class="l">Total size (scanned)</div></div>'+
+'<div class="stat"><div class="n">'+cheats+'</div><div class="l">With cheat files</div></div>';
+Object.keys(by).sort().forEach(function(k){h+='<div class="stat"><div class="n">'+by[k]+'</div><div class="l">'+esc(k)+'</div></div>';});
+if(d&&d.roots)h+='<div class="stat"><div class="n">'+esc(d.roots)+'</div><div class="l">Roots readable</div></div>';
+document.getElementById('stats').innerHTML=h;}
+function load(url){document.getElementById('status').textContent='Scanning your drives… first scan can take a bit.';
+fetch(url).then(function(r){return r.json();}).then(function(d){games=d.games||[];shown=60;stats(d);render();})
+.catch(function(e){document.getElementById('status').textContent='Could not load library: '+e;});}
+document.getElementById('q').addEventListener('input',function(){shown=60;render();});
+document.getElementById('sort').addEventListener('change',render);
+document.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('[data-f]').forEach(function(x){x.classList.remove('on');});
+b.classList.add('on');filter=b.getAttribute('data-f');shown=60;render();});});
+document.getElementById('more').addEventListener('click',function(){shown+=60;render();});
+document.getElementById('rescan').addEventListener('click',function(){load('/api/rescan');});
+load('/api/games');
+</script></body></html>
